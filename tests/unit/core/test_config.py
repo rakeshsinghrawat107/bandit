@@ -58,6 +58,35 @@ class TestInit(testtools.TestCase):
             utils.ConfigError, cfg_file, config.BanditConfig, cfg_file
         )
 
+    def test_yaml_empty(self):
+        f = self.useFixture(TempFile(""))
+        b_config = config.BanditConfig(f.name)
+        self.assertEqual({}, b_config._config)
+
+    def test_yaml_scalar(self):
+        f = self.useFixture(TempFile("justastring"))
+        self.assertRaisesRegex(
+            utils.ConfigError,
+            "Error parsing file.",
+            config.BanditConfig,
+            f.name,
+        )
+
+    def test_yaml_list(self):
+        sample_yaml = textwrap.dedent(
+            """
+            - a
+            - b
+            """
+        )
+        f = self.useFixture(TempFile(sample_yaml))
+        self.assertRaisesRegex(
+            utils.ConfigError,
+            "Error parsing file.",
+            config.BanditConfig,
+            f.name,
+        )
+
     def test_yaml_invalid(self):
         # When the config yaml file isn't valid, sys.exit(2) is called.
 
