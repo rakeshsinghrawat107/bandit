@@ -103,3 +103,5 @@ info = {"password": "12345"}
 
 # ... but not:
 info = {"password": password}
+async def connect_async(password="hunter2"):
+    pass
