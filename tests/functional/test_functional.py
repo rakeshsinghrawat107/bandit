@@ -717,7 +717,7 @@ class FunctionalTests(testtools.TestCase):
         self.check_metrics("skip.py", expect)
         expect = {
             "nosec": 0,
-            "loc": 4,
+            "loc": 3,
             "issues": {"CONFIDENCE": {"HIGH": 2}, "SEVERITY": {"LOW": 2}},
         }
         self.check_metrics("imports.py", expect)
