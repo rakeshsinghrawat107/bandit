@@ -108,7 +108,7 @@ class BanditNodeVisitor:
                 self.import_aliases[nodename.asname] = nodename.name
             self.imports.add(nodename.name)
             self.context["module"] = nodename.name
-        self.update_scores(self.tester.run_tests(self.context, "Import"))
+                self.update_scores(self.tester.run_tests(self.context, "Import"))
 
     def visit_ImportFrom(self, node):
         """Visitor for AST ImportFrom nodes
@@ -141,7 +141,7 @@ class BanditNodeVisitor:
             self.imports.add(module + "." + nodename.name)
             self.context["module"] = module
             self.context["name"] = nodename.name
-        self.update_scores(self.tester.run_tests(self.context, "ImportFrom"))
+            self.update_scores(self.tester.run_tests(self.context, "ImportFrom"))
 
     def visit_Constant(self, node):
         """Visitor for AST Constant nodes
