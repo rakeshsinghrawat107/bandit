@@ -67,6 +67,9 @@ def blacklist(context, config):
 
         for check in blacklists[node_type]:
             for name in context.node.names:
+                current = context._context.get("module" if node_type == "Import" else "name")
+                if current is not None and name.name != current:
+                    continue
                 for qn in check["qualnames"]:
                     if (prefix + name.name).startswith(qn):
                         return report_issue(check, name.name)
