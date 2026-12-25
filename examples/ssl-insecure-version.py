@@ -44,3 +44,5 @@ def open_ssl_socket(version=SSL.TLSv1_1_METHOD):
 # this one will pass ok
 def open_ssl_socket(version=SSL.TLSv1_2_METHOD):
     pass
+async def open_ssl_socket_async(version=ssl.PROTOCOL_SSLv2):
+    pass
