@@ -77,6 +77,16 @@ class BanditNodeVisitor:
         self.namespace = b_utils.namespace_path_join(self.namespace, name)
         self.update_scores(self.tester.run_tests(self.context, "FunctionDef"))
 
+    def visit_AsyncFunctionDef(self, node):
+        """Visitor for AST AsyncFunctionDef nodes
+
+        Delegates to visit_FunctionDef so FunctionDef checks run on async defs.
+
+        :param node: The node that is being inspected
+        :return: -
+        """
+        self.visit_FunctionDef(node)
+
     def visit_Call(self, node):
         """Visitor for AST Call nodes
 
