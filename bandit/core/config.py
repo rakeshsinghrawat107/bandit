@@ -66,12 +66,15 @@ class BanditConfig:
                     LOG.error(err)
                     raise utils.ConfigError("Error parsing file.", config_file)
 
-            self.validate(config_file)
+            # an empty YAML file loads as None; treat it as an empty config
+            if self._config is None:
+                self._config = {}
 
             # valid config must be a dict
             if not isinstance(self._config, dict):
                 raise utils.ConfigError("Error parsing file.", config_file)
 
+            self.validate(config_file)
             self.convert_legacy_config()
 
         else:
